@@ -60,7 +60,34 @@ public class Persistencia {
     	return listaNome;
     }
     
+    public int QuantidadeAtividadesPorCargo(int idCargo) {
+        int quantidade = 0;
+
+        String SQL =
+            "SELECT COUNT(*) AS Quantidade " +
+            "FROM Atividade A " +
+            "INNER JOIN Funcionario F ON A.idExecutor = F.idFuncionario " +
+            "WHERE F.idCargo = " + idCargo;
+
+        ResultSet result = C1.ExecutaConsulta(SQL);
+
+        try {
+            if(result.next()) {
+                quantidade = result.getInt("Quantidade");
+            }
+        }
+        catch(SQLException e) {
+            e.printStackTrace();
+        }
+
+        return quantidade;
+    }
     ///////////////////////////////////////////////////////////////
+    /// 
+    /// 
+    /// 
+    /// 
+    /// 
 
     public int BuscaAtividadesPorCargo(String descricaoCargo) {
         String SQL = "SELECT COUNT(*) FROM atividade a " +

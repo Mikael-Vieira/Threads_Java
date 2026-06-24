@@ -37,7 +37,7 @@ public class Principal extends JFrame {
 	public Principal() {
 		this.P1 = new Persistencia();
 		
-		this.P1.Conecta("localhost", "3306", "prog4_ativ3", "root", "root");
+		this.P1.Conecta("localhost", "3306", "prog4_ativ3", "root", "Dragoncity07#");
 		
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 557, 398);
@@ -47,12 +47,12 @@ public class Principal extends JFrame {
 		contentPane.setLayout(null);
 		
 		textField_2 = new JTextField();
-		textField_2.setBounds(10, 132, 86, 20);
+		textField_2.setBounds(10, 132, 111, 20);
 		contentPane.add(textField_2);
 		textField_2.setColumns(10);
 		
 		textField_3 = new JTextField();
-		textField_3.setBounds(149, 132, 86, 20);
+		textField_3.setBounds(195, 132, 118, 20);
 		contentPane.add(textField_3);
 		textField_3.setColumns(10);
 		
@@ -69,25 +69,46 @@ public class Principal extends JFrame {
 		contentPane.add(lblDataInicial);
 		
 		JComboBox comboBoxCargo = new JComboBox();
-		comboBoxCargo.setBounds(88, 23, 86, 22);
+		comboBoxCargo.setBounds(88, 23, 147, 22);
 		contentPane.add(comboBoxCargo);
 		
 		ThreadBuscarCargo tCargo = new ThreadBuscarCargo(P1, comboBoxCargo);
 		
 		JComboBox comboBoxNome = new JComboBox();
-		comboBoxNome.setBounds(88, 57, 86, 22);
+		comboBoxNome.setBounds(88, 57, 147, 22);
 		contentPane.add(comboBoxNome);
 		
 		ThreadBuscarNome tPessoa = new ThreadBuscarNome(P1, comboBoxNome);
 
 		
 		JLabel lblDatafinal = new JLabel("DataFinal:");
-		lblDatafinal.setBounds(149, 107, 86, 14);
+		lblDatafinal.setBounds(195, 107, 86, 14);
 		contentPane.add(lblDatafinal);
 		
 		JLabel lblNewLabel = new JLabel("e");
-		lblNewLabel.setBounds(117, 135, 46, 14);
+		lblNewLabel.setBounds(153, 134, 46, 14);
 		contentPane.add(lblNewLabel);
+		
+		JLabel lblResultado = new JLabel("");
+		lblResultado.setBounds(10, 200, 300, 20);
+		contentPane.add(lblResultado);
+		
+		comboBoxCargo.addActionListener(e -> {
+
+		    Cargo cargoSelecionado =
+		            (Cargo) comboBoxCargo.getSelectedItem();
+
+		    if(cargoSelecionado != null) {
+
+		        ThreadAtividadeCargo tAtividadeCargo =
+		                new ThreadAtividadeCargo(
+		                        P1,
+		                        cargoSelecionado.getIdCargo(),
+		                        lblResultado);
+
+		        tAtividadeCargo.start();
+		    }
+		});
 		
 		tCargo.start();
 		tPessoa.start();
